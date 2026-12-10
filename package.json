@@ -1,0 +1,8 @@
+{
+  "name": "spyro-max",
+  "version": "1.0.0",
+  "description": "Spyro Max - self-contained HTML landing page",
+  "scripts": {
+    "start": "python3 -m http.server $PORT"
+  }
+}

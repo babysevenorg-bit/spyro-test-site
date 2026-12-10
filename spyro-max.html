@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spyro Max — Build Better Apps, Websites & AI Agents</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --brand: #0ea5e9;
+    --brand-dark: #0284c7;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --bg: #ffffff;
+    --panel: #f8fafc;
+    --border: #e2e8f0;
+    --success: #10b981;
+    --radius: 12px;
+    --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+  a { color: var(--brand); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; display: block; }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .brand .accent { color: var(--brand); }
+  .nav-links { display: flex; gap: 24px; align-items: center; }
+  .nav-links a { font-size: 0.95rem; color: var(--muted); font-weight: 500; }
+  .nav-links a:hover { color: var(--brand); text-decoration: none; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 20px; border-radius: var(--radius); font-weight: 600; font-size: 0.95rem; cursor: pointer; border: none; }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-primary:hover { background: var(--brand-dark); }
+  .btn-outline { background: transparent; color: var(--ink); border: 1px solid var(--border); }
+  .btn-outline:hover { background: var(--panel); border-color: var(--brand); color: var(--brand); }
+
+  /* Hero */
+  .hero {
+    padding: 96px 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero .container { position: relative; z-index: 2; }
+  .hero-intro {
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: var(--brand-dark);
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+  h1 { font-size: 3rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 20px; }
+  h1 .accent { color: var(--brand); }
+  .lead { font-size: 1.25rem; color: var(--muted); margin-bottom: 32px; max-width: 560px; margin-left: auto; margin-right: auto; }
+  .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .hero-stats {
+    margin-top: 48px;
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+  .stat { text-align: center; }
+  .stat-value { font-size: 2rem; font-weight: 800; color: var(--ink); }
+  .stat-label { font-size: 0.9rem; color: var(--muted); margin-top: 6px; }
+
+  /* Section */
+  section { padding: 80px 0; }
+  .section-header { text-align: center; margin-bottom: 56px; }
+  .section-header h2 { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; }
+  .section-header p { color: var(--muted); font-size: 1.1rem; }
+
+  /* Grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+  }
+  .card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 12px; color: var(--ink); }
+  .card p { font-size: 0.95rem; color: var(--muted); line-height: 1.7; }
+  .card .icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: #eff6ff; color: var(--brand-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem; margin-bottom: 16px;
+  }
+
+  /* CTA */
+  .cta { background: var(--brand); color: #fff; text-align: center; padding: 80px 0; border-radius: var(--radius); margin: 80px 0; }
+  .cta h2 { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; }
+  .cta p { color: #bae6fd; font-size: 1.1rem; margin-bottom: 24px; }
+  .cta .btn { background: #fff; color: var(--brand-dark); }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--border); padding: 48px 0; color: var(--muted); font-size: 0.9rem; text-align: center; }
+  footer .brand { margin-bottom: 16px; display: inline-block; }
+  .footer-links { display: flex; gap: 30px; justify-content: center; margin-bottom: 24px; flex-wrap: wrap; }
+  .footer-links a { color: var(--ink); font-weight: 500; text-decoration: none; }
+  .footer-links a:hover { color: var(--brand); text-decoration: underline; }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    h1 { font-size: 2.25rem; }
+    .hero-stats { gap: 24px; }
+    .section-header h2 { font-size: 1.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container navbar">
+    <div class="brand">Spyro <span class="accent">Max</span></div>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#what-it-does">What It Can Do</a>
+      <a href="#about">About</a>
+      <a href="#" class="btn btn-primary">Get Started</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-intro">
+      <div class="kicker"><span class="dot"></span> Spyro Max</div>
+      <h1>Build <span class="accent">better apps</span>, websites &amp; AI agents</h1>
+      <p class="lead">Spyro Max is an AI-powered build environment that takes you from idea to running software — planning, implementing, verifying, and delivering real working projects end to end.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-primary">Try Spyro Max</a>
+        <a href="#features" class="btn btn-outline">Explore features</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-value">End-to-end</div>
+          <div class="stat-label">planning → delivery</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">Self-contained</div>
+          <div class="stat-label">zero external deps</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">Local-first</div>
+          <div class="stat-label">runs on your machine</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <div class="section-header">
+      <h2>What Spyro Max can do</h2>
+      <p>A complete agentic software builder running on your machine.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">📋</div>
+        <h3>Understand &amp; plan</h3>
+        <p>Reads your existing project, matches its patterns, and breaks new work into concrete, verifiable steps before writing a single line of code.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🛠️</div>
+        <h3>Implement end-to-end</h3>
+        <p>Writes real code using your project's stack, framework, and conventions — building complete features and routes, not filler pages.</p>
+      </div>
+      <div class="card">
+        <div class="icon">✅</div>
+        <h3>Verify its work</h3>
+        <p>Runs builds, tests, and checks to confirm everything works. Fixes errors it finds before reporting completion.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔍</div>
+        <h3>Explore before editing</h3>
+        <p>Inspects files and conventions with glob, grep, and language-server analysis so changes fit the codebase.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🎨</div>
+        <h3>Polished UI</h3>
+        <p>Builds production-grade, responsive interfaces with real copy, accessible forms, and no generic AI filler.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🚀</div>
+        <h3>Ship it</h3>
+        <p>Runs your app on a dev server, confirms each route works, and helps you deploy to GitHub Pages or Vercel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="what-it-does">
+  <div class="container">
+    <div class="section-header">
+      <h2>What it looks like in practice</h2>
+      <p>Spyro Max can build real, runnable products for you.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Websites &amp; landing pages</h3>
+        <p>Polished, responsive marketing sites built with modern HTML/CSS — no build step required.</p>
+      </div>
+      <div class="card">
+        <h3>Web apps</h3>
+        <p>Next.js, React, and full-stack apps with shared layouts, working navigation, and server/API routes.</p>
+      </div>
+      <div class="card">
+        <h3>AI agents &amp; chatbots</h3>
+        <p>Self-contained AI-powered tools, rule-based brains, and local-first LLM integrations.</p>
+      </div>
+      <div class="card">
+        <h3>Games</h3>
+        <p>Browser games (Phaser, Three.js, Babylon.js) with a complete playable loop — title, controls, score, and restart.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-header">
+      <h2>About Spyro Max</h2>
+      <p>Built by Spyro Studio — agentic software development for founders and teams.</p>
+    </div>
+    <div style="max-width: 700px; margin: 0 auto; text-align: center;">
+      <p style="font-size: 1.1rem; color: var(--muted); margin-bottom: 24px;">Spyro Studio is run by Professor Lewis Kimani (Developer Ling), founder of Spyro Companies Kenya, building apps, websites, and AI agents. Co-founded with Anonymous Seth (React, React Native, DevOps, Node.js, Express, Prisma, PostgreSQL, n8n).</p>
+      <p style="color: var(--muted); font-size: 0.9rem;">Contact: claudefreespyro@gmail.com · anonumousseth@gmail.com</p>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <h2>Ready to build?</h2>
+  <p>Start with Spyro Max and go from idea to working software.</p>
+  <a href="#" class="btn">Get started for free</a>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="brand">Spyro <span class="accent">Max</span></div>
+    <div class="footer-links">
+      <a href="#features">Features</a>
+      <a href="#what-it-does">What it does</a>
+      <a href="#about">About</a>
+    </div>
+    <p>© 2026 Spyro Studio. Built by Spyro Max.</p>
+  </div>
+</footer>
+
+</body>
+</html>
